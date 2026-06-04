@@ -1,10 +1,15 @@
-// ReSharper disable all CheckNamespace
+# Stampfolio Mobile Automation
 
-class Task
-{
-    public static void Main(string[] args)
-    {
-        // your code here
-        Console.WriteLine("Hello world");
-    }
-}
+## Tech Stack
+- Python
+- Pytest
+- Appium
+- UiAutomator2
+
+## Test Cases
+
+### TC001 Login Successfully
+- Enter valid email
+- Enter valid password
+- Tap Sign In
+- Verify Home Screen is displayed
