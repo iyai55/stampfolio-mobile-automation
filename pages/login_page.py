@@ -41,3 +41,9 @@ class LoginPage:
         )
         sign_in_button.click()
 
+    def invalid_password(self):
+        invalid_pass = self.driver.find_element(
+            AppiumBy.XPATH, '//android.view.View[@content-desc="Invalid email or password."]'
+        )
+        return invalid_pass.is_displayed()
+# android.view.View[@content-desc="Password must be at least 6 characters"]
