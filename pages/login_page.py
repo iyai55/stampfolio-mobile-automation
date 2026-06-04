@@ -1,0 +1,43 @@
+from appium.webdriver.common.appiumby import AppiumBy
+from selenium.webdriver.support.wait import WebDriverWait
+
+class LoginPage:
+
+    def __init__(self, driver):
+        self.driver = driver
+
+    def enter_email(self, email):
+        fields = self.driver.find_elements(AppiumBy.CLASS_NAME, "android.widget.EditText")
+        fields[0].click()
+        fields[0].send_keys(email)
+        print("Email after input:", fields[0].get_attribute("text"))
+
+    def enter_password(self, password):
+        fields = self.driver.find_elements(AppiumBy.CLASS_NAME, "android.widget.EditText")
+        fields[1].click()
+        fields[1].send_keys(password)
+        print("Password after input:", fields[1].get_attribute("text"))
+
+    def login(self, email, password):
+        self.enter_email(email)
+        self.enter_password(password)
+        self.click_sign_in()
+
+    def is_home_screen_displayed(self):
+        element = self.driver.find_element(AppiumBy.XPATH,  '//android.view.View[@content-desc="My Stamps"]')
+        return element.is_displayed()
+
+    def get_email_text(self):
+        fields = self.driver.find_elements(AppiumBy.CLASS_NAME, "android.widget.EditText")
+        return fields[0].text
+
+    def get_password_text(self):
+        fields = self.driver.find_elements(AppiumBy.CLASS_NAME, "android.widget.EditText")
+        return fields[1].text
+
+    def click_sign_in(self):
+        sign_in_button = self.driver.find_element(
+            AppiumBy.XPATH,'//android.widget.Button[@content-desc="Sign In"]'
+        )
+        sign_in_button.click()
+
