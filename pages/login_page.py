@@ -1,5 +1,7 @@
+
 from appium.webdriver.common.appiumby import AppiumBy
 from selenium.webdriver.support.wait import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 class LoginPage:
 
@@ -70,8 +72,10 @@ class LoginPage:
         menu.click()
 
     def click_log_out(self):
-        sign_out_button = self.driver.find_element(
-            AppiumBy.XPATH, '//*[contains(@content-desc,"Sign Out")]'
+        sign_out_button = WebDriverWait(self.driver, 10).until(
+            EC.element_to_be_clickable(
+                (AppiumBy.XPATH, '//*[contains(@content-desc,"Sign Out")]')
+            )
         )
         sign_out_button.click()
 
