@@ -35,3 +35,14 @@ def test_login_less_6_char_password(driver):
     driver.save_screenshot("less_than_6_Password.png")
     print(driver.page_source)
     assert login_page.less_6_char_password()
+
+def test_login_empty_email(driver):
+    login_page = LoginPage(driver)
+    login_page.login(
+        "",
+        password="Maroengsith@123"
+    )
+    time.sleep(5)
+    driver.save_screenshot("empty_email.png")
+    print(driver.page_source)
+    assert login_page.login_empty_email()

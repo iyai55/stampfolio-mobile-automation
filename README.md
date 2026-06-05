@@ -25,9 +25,20 @@ Expected Result:
 - 
 ### TC003 Login less than 6 characters password (Less than 6 characters)
 - Enter valid email
-- Enter not over 6 characters password
+- Enter password with less than 6 characters 
 - Tap Sign In
 
 Expected Result:
 - User remains on Login screen
 - Text 'Password must be at least 6 characters' is displayed
+
+### TC004 Login Empty Email
+
+Steps:
+1. Leave email field empty
+2. Enter valid password
+3. Tap Sign In
+
+Expected Result:
+- User remains on Login screen
+- Email validation message is displayed

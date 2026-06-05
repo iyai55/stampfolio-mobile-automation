@@ -52,3 +52,8 @@ class LoginPage:
             AppiumBy.XPATH, '//android.view.View[@content-desc="Password must be at least 6 characters"]'
         )
         return less_6.is_displayed()
+
+    def login_empty_email(self):
+        empty_email = self.driver.find_element(
+            AppiumBy.XPATH, '//*[contains(@content-desc,"Please enter your email")]')
+        return empty_email.is_displayed()
