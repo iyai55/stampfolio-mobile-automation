@@ -62,3 +62,30 @@ class LoginPage:
         empty_email = self.driver.find_element(
             AppiumBy.XPATH, '//*[contains(@content-desc,"Please enter a password")]')
         return empty_email.is_displayed()
+
+    def click_menu(self):
+        menu = self.driver.find_element(
+            AppiumBy.ACCESSIBILITY_ID, 'Menu'
+        )
+        menu.click()
+
+    def click_log_out(self):
+        sign_out_button = self.driver.find_element(
+            AppiumBy.XPATH, '//*[contains(@content-desc,"Sign Out")]'
+        )
+        sign_out_button.click()
+
+    def logout_successfully(self):
+        # กด 3 ขีด
+        self.click_menu()
+        self.driver.save_screenshot("menu_open.png")
+        print(self.driver.page_source)
+        self.click_log_out()
+
+    def is_login_screen_displayed(self):
+        sign_in = self.driver.find_element(
+            AppiumBy.XPATH, '//*[contains(@content-desc,"Sign In")]'
+        )
+        return sign_in.is_displayed()
+
+
