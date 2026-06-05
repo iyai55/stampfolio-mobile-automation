@@ -46,3 +46,14 @@ def test_login_empty_email(driver):
     driver.save_screenshot("empty_email1.png")
     print(driver.page_source)
     assert login_page.login_empty_email()
+
+def test_login_empty_password(driver):
+    login_page = LoginPage(driver)
+    login_page.login(
+        "maroengsith@gmail.com",
+        password=""
+    )
+    time.sleep(5)
+    driver.save_screenshot("empty_password.png")
+    print(driver.page_source)
+    assert login_page.login_empty_password()

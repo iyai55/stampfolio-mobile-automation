@@ -57,3 +57,8 @@ class LoginPage:
         empty_email = self.driver.find_element(
             AppiumBy.XPATH, '//*[contains(@content-desc,"Please enter your email")]')
         return empty_email.is_displayed()
+
+    def login_empty_password(self):
+        empty_email = self.driver.find_element(
+            AppiumBy.XPATH, '//*[contains(@content-desc,"Please enter a password")]')
+        return empty_email.is_displayed()
