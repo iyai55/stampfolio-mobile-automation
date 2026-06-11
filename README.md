@@ -42,3 +42,20 @@ Steps:
 Expected Result:
 - User remains on Login screen
 - Email validation message is displayed
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+```
+
+## Run Tests
+
+```bash
+pytest tests/
+```
+
+## Run Specific Test
+
+```bash
+pytest tests/test_login.py
